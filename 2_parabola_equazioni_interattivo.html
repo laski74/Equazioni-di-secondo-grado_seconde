@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Equazioni di secondo grado, parabola ed equazioni di grado superiore</title>
+  <style>
+    :root{
+      --bg:#f6f8fc;
+      --panel:#ffffff;
+      --panel-2:#f0f4ff;
+      --ink:#22304a;
+      --muted:#61708b;
+      --accent:#5568d9;
+      --accent-2:#8aa2ff;
+      --ok:#1d8f5f;
+      --warn:#c27b1d;
+      --border:#d9e2f3;
+      --shadow:0 12px 28px rgba(36,51,95,.10);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      background:linear-gradient(180deg,#eef3ff 0%, #f8f9fd 140px, var(--bg) 100%);
+      color:var(--ink);
+      line-height:1.6;
+    }
+    header{
+      padding:32px 18px 18px;
+    }
+    .hero{
+      max-width:1200px;
+      margin:0 auto;
+      background:linear-gradient(135deg,#5b6fe6,#8ba4ff);
+      color:white;
+      border-radius:28px;
+      padding:28px;
+      box-shadow:var(--shadow);
+    }
+    .hero h1{margin:0 0 10px;font-size:clamp(1.8rem,4vw,3rem);line-height:1.15}
+    .hero p{margin:8px 0 0;max-width:900px;opacity:.96}
+    .wrap{max-width:1200px;margin:0 auto;padding:0 18px 36px}
+    .source-note{
+      margin:18px 0 20px;
+      background:#fffaf0;
+      border:1px solid #f1ddb1;
+      color:#6f5616;
+      padding:12px 14px;
+      border-radius:14px;
+      font-size:.96rem;
+    }
+    .toolbar{
+      display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 10px;
+    }
+    .tab-btn,.small-btn,.toggle-btn{
+      border:none;cursor:pointer;border-radius:999px;padding:10px 16px;font-weight:700;
+      background:#e8eeff;color:var(--accent);transition:.2s transform,.2s background,.2s color;
+    }
+    .tab-btn:hover,.small-btn:hover,.toggle-btn:hover{transform:translateY(-1px)}
+    .tab-btn.active{background:var(--accent);color:white}
+    .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    @media (max-width:900px){.grid-2,.grid-3{grid-template-columns:1fr}}
+    .panel{
+      background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+      box-shadow:var(--shadow);padding:22px;
+    }
+    .panel h2,.panel h3{margin-top:0;line-height:1.2}
+    .panel h2{font-size:1.5rem}
+    .panel h3{font-size:1.1rem;color:#33456e}
+    .muted{color:var(--muted)}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:#eef3ff;color:#4558b9;font-weight:700;font-size:.85rem}
+    .theory-card{background:linear-gradient(180deg,#fff,#f8fbff);border:1px solid var(--border);border-radius:16px;padding:16px;margin:14px 0}
+    .formula-box{
+      background:var(--panel-2);border-left:5px solid var(--accent);padding:12px 14px;border-radius:12px;margin:12px 0;
+      overflow-x:auto;
+    }
+    .steps{counter-reset:step;display:grid;gap:12px;margin:14px 0}
+    .step{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:#fcfdff;border:1px solid var(--border);padding:14px;border-radius:14px}
+    .step::before{
+      counter-increment:step;content:counter(step);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;
+      background:var(--accent);color:white;font-weight:800;margin-top:2px;
+    }
+    details.exercise{border:1px solid var(--border);border-radius:16px;background:#fff;margin:14px 0;overflow:hidden}
+    details.exercise summary{list-style:none;cursor:pointer;padding:16px 18px;background:#fbfcff;font-weight:800;display:flex;justify-content:space-between;gap:16px;align-items:center}
+    details.exercise summary::-webkit-details-marker{display:none}
+    details.exercise[open] summary{background:#eef3ff}
+    .exercise-body{padding:18px}
+    .pill{display:inline-block;padding:4px 9px;border-radius:999px;font-size:.8rem;font-weight:700}
+    .easy{background:#e9f8ef;color:#20764b}
+    .mid{background:#fff4dd;color:#94610f}
+    .hard{background:#ffe7e7;color:#a03131}
+    .hidden{display:none}
+    .spoiler{margin-top:12px;padding:12px;border-radius:12px;background:#f7f9ff;border:1px dashed #c4d0f7}
+    .spoiler h4{margin:0 0 8px}
+    .callout{padding:12px 14px;border-radius:14px;margin:12px 0}
+    .ok{background:#eaf8f1;border:1px solid #bfe8cf}
+    .warn{background:#fff5e6;border:1px solid #f3d39a}
+    .danger{background:#fff0f0;border:1px solid #f0bdbd}
+    .mini-quiz{padding:14px;border-radius:16px;background:#fcfdff;border:1px solid var(--border)}
+    .quiz-options button{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:white;cursor:pointer}
+    .quiz-result{font-weight:700;margin-top:8px;min-height:24px}
+    .two-col{display:grid;grid-template-columns:1.25fr .95fr;gap:18px}
+    @media (max-width:900px){.two-col{grid-template-columns:1fr}}
+    .table-like{display:grid;gap:8px;margin-top:12px}
+    .row{display:grid;grid-template-columns:1.1fr 2fr;gap:10px;padding:10px 12px;background:#fafcff;border:1px solid var(--border);border-radius:12px}
+    @media (max-width:700px){.row{grid-template-columns:1fr}}
+    .footer-note{margin-top:26px;color:var(--muted);font-size:.94rem}
+    canvas.graph{width:100%;max-width:420px;height:280px;border:1px solid var(--border);border-radius:18px;background:white}
+    .center{display:flex;justify-content:center}
+  </style>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <div class="badge">Unità interattiva • algebra e funzione quadratica</div>
+      <h1>Equazioni di secondo grado, parabola ed equazioni di grado superiore</h1>
+      <p>Una pagina unica pensata per la LIM e per lo studio guidato: teoria essenziale ma completa, schemi operativi, esercizi in ordine di difficoltà e svolgimenti a comparsa.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="source-note">
+      Materiale organizzato e rielaborato a partire dai capitoli 11 e 12 del volume condiviso: equazioni di secondo grado, parabola, equazioni di grado superiore al secondo.
+    </div>
+
+    <div class="toolbar" id="tabs">
+      <button class="tab-btn active" data-tab="eq2-teoria">Teoria • 2° grado</button>
+      <button class="tab-btn" data-tab="eq2-es">Esercizi • 2° grado</button>
+      <button class="tab-btn" data-tab="parabola-teoria">Teoria • parabola</button>
+      <button class="tab-btn" data-tab="parabola-es">Esercizi • parabola</button>
+      <button class="tab-btn" data-tab="sup-teoria">Teoria • grado superiore</button>
+      <button class="tab-btn" data-tab="sup-es">Esercizi • grado superiore</button>
+    </div>
+
+    <section class="tab-panel" id="eq2-teoria">
+      <div class="two-col">
+        <div class="panel">
+          <h2>Equazioni di secondo grado: teoria e metodo</h2>
+          <p class="muted">Forma normale, classificazione, discriminante, formula risolutiva e casi particolari.</p>
+
+          <div class="theory-card">
+            <h3>1. Forma normale</h3>
+            <p>Un’equazione di secondo grado è riconducibile alla forma</p>
+            <div class="formula-box">$$ax^2+bx+c=0,\qquad a\neq 0$$</div>
+            <p>dove <strong>$a$</strong> è il coefficiente del termine di secondo grado, <strong>$b$</strong> quello del termine di primo grado e <strong>$c$</strong> il termine noto.</p>
+          </div>
+
+          <div class="theory-card">
+            <h3>2. Come si classificano</h3>
+            <div class="table-like">
+              <div class="row"><strong>Completa</strong><span>$ax^2+bx+c=0$ con $b\neq 0$ e $c\neq 0$</span></div>
+              <div class="row"><strong>Spuria</strong><span>$ax^2+bx=0$ con $c=0$</span></div>
+              <div class="row"><strong>Pura</strong><span>$ax^2+c=0$ con $b=0$</span></div>
+              <div class="row"><strong>Monomia</strong><span>$ax^2=0$ con $b=0$ e $c=0$</span></div>
+            </div>
+          </div>
+
+          <div class="theory-card">
+            <h3>3. Strategia generale di risoluzione</h3>
+            <div class="steps">
+              <div class="step"><div><strong>Porta tutto a sinistra</strong> e metti l’equazione in forma normale.</div></div>
+              <div class="step"><div><strong>Riconosci il tipo</strong>: completa, spuria, pura oppure monomia.</div></div>
+              <div class="step"><div>Se è <strong>completa</strong>, calcola il discriminante $$\Delta=b^2-4ac$$</div></div>
+              <div class="step"><div>Usa il segno di $\Delta$ per capire quante soluzioni reali esistono.</div></div>
+              <div class="step"><div>Applica la formula risolutiva oppure la formula ridotta se $b$ è pari.</div></div>
+            </div>
+          </div>
+
+          <div class="theory-card">
+            <h3>4. Formula risolutiva</h3>
+            <div class="formula-box">$$x_{1,2}=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$$</div>
+            <div class="callout ok"><strong>Se $\Delta&gt;0$</strong>, hai due soluzioni reali e distinte.</div>
+            <div class="callout warn"><strong>Se $\Delta=0$</strong>, hai una soluzione reale doppia.</div>
+            <div class="callout danger"><strong>Se $\Delta&lt;0$</strong>, non hai soluzioni reali.</div>
+          </div>
+
+          <div class="theory-card">
+            <h3>5. Casi particolari da riconoscere subito</h3>
+            <div class="formula-box">
+              Spuria: $$ax^2+bx=0 \Rightarrow x(ax+b)=0$$
+              $$x_1=0,\qquad x_2=-\frac{b}{a}$$
+            </div>
+            <div class="formula-box">
+              Pura: $$ax^2+c=0 \Rightarrow x^2=-\frac{c}{a}$$
+              Se $-\frac ca\ge 0$, allora $$x=\pm\sqrt{-\frac ca}$$
+            </div>
+            <div class="formula-box">
+              Monomia: $$ax^2=0 \Rightarrow x=0$$
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Schema rapido e errori tipici</h2>
+          <div class="mini-quiz">
+            <h3>Checklist prima di iniziare</h3>
+            <ul>
+              <li>Ho scritto bene i coefficienti $a,b,c$?</li>
+              <li>Ho portato tutti i termini nello stesso membro?</li>
+              <li>Ho semplificato eventuali frazioni o raccolto fattori comuni?</li>
+              <li>Ho controllato se l’equazione è incompleta?</li>
+            </ul>
+          </div>
+
+          <div class="theory-card">
+            <h3>Somma e prodotto delle radici</h3>
+            <p>Se l’equazione ha radici reali $x_1,x_2$, allora:</p>
+            <div class="formula-box">$$x_1+x_2=-\frac ba,\qquad x_1x_2=\frac ca$$</div>
+            <p>Questo è utilissimo per controllare i risultati o ricostruire un’equazione conoscendo le radici.</p>
+          </div>
+
+          <div class="theory-card">
+            <h3>Errori frequenti</h3>
+            <div class="callout danger"><strong>Segni sbagliati</strong>: soprattutto in $-b$ e in $b^2-4ac$.</div>
+            <div class="callout danger"><strong>Dimenticare il $\pm$</strong>: nella radice delle equazioni pure e nella formula completa.</div>
+            <div class="callout danger"><strong>Forzare radici reali</strong>: se $\Delta&lt;0$, in $\mathbb R$ l’equazione è impossibile.</div>
+            <div class="callout warn"><strong>Usare la formula generale quando non serve</strong>: in spurie e pure conviene usare metodi più rapidi.</div>
+          </div>
+
+          <div class="mini-quiz">
+            <h3>Autoverifica lampo</h3>
+            <p>Per $x^2-6x+9=0$, quante soluzioni reali ci sono?</p>
+            <div class="quiz-options">
+              <button onclick="quiz(this,false,'Attenzione: qui $\\Delta=36-36=0$.')">Nessuna</button>
+              <button onclick="quiz(this,true,'Corretto: $\\Delta=0$, quindi la soluzione è doppia.')">Una soluzione reale doppia</button>
+              <button onclick="quiz(this,false,'No: con $\\Delta=0$ le due radici coincidono.')">Due soluzioni reali distinte</button>
+            </div>
+            <div class="quiz-result"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel hidden" id="eq2-es">
+      <div class="panel">
+        <h2>Esercizi sulle equazioni di secondo grado</h2>
+        <p class="muted">Dalla ricognizione del tipo di equazione fino a casi completi con discriminante, somma e prodotto delle radici.</p>
+
+        <details class="exercise" open>
+          <summary><span>Esercizio 1 — Riconoscimento del tipo</span><span class="pill easy">Facile</span></summary>
+          <div class="exercise-body">
+            <p>Classifica le seguenti equazioni:</p>
+            <div class="formula-box">a) $2x^2-8=0$ &nbsp;&nbsp; b) $3x^2+6x=0$ &nbsp;&nbsp; c) $5x^2-4x+1=0$ &nbsp;&nbsp; d) $7x^2=0$</div>
+            <button class="small-btn" onclick="toggleSpoiler('eq2e1svolg')">Mostra svolgimento</button>
+            <button class="small-btn" onclick="toggleSpoiler('eq2e1sol')">Mostra soluzione</button>
+            <div class="spoiler hidden" id="eq2e1svolg">
+              <h4>Svolgimento</h4>
+              <p>Guardo se compare il termine di primo grado $bx$ e il termine noto $c$.</p>
+              <ul>
+                <li>a) manca il termine in $x$: è <strong>pura</strong>.</li>
+                <li>b) manca il termine noto: è <strong>spuria</strong>.</li>
+                <li>c) sono presenti tutti i termini: è <strong>completa</strong>.</li>
+                <li>d) c’è solo il termine di secondo grado: è <strong>monomia</strong>.</li>
+              </ul>
+            </div>
+            <div class="spoiler hidden" id="eq2e1sol"><h4>Soluzione</h4><p>a) pura; b) spuria; c) completa; d) monomia.</p></div>
+          </div>
+        </details>
+
+        <details class="exercise">
+          <summary><span>Esercizio 2 — Equazione spuria</span><span class="pill easy">Facile</span></summary>
+          <div class="exercise-body">
+            <p>Risolvi $6x^2-9x=0$.</p>
+            <button class="small-btn" onclick="toggleSpoiler('eq2e2svolg')">Mostra svolgimento</button>
+            <button class="small-btn" onclick="toggleSpoiler('eq2e2sol')">Mostra soluzione</button>
+            <div class="spoiler hidden" id="eq2e2svolg">
+              <h4>Svolgimento</h4>
+              <p>Raccolgo $x$:</p>
+              <div class="formula-box">$$6x^2-9x=x(6x-9)=0$$</div>
+              <p>Per la legge di annullamento del prodotto:</p>
+              <div class="formula-box">$$x=0 \quad \text{oppure} \quad 6x-9=0$$</div>
+              <div class="formula-box">$$6x=9 \Rightarrow x=\frac32$$</div>
+            </div>
+            <div class="spoiler hidden" id="eq2e2sol"><h4>Soluzione</h4><div class="formula-box">$$S=\left\{0,\frac32\right\}$$</div></div>
+          </div>
+        </details>
+
+        <details class="exercise">
+          <summary><span>Esercizio 3 — Equazione pura</span><span class="pill easy">Facile</span></summary>
+          <div class="exercise-body">
+            <p>Risolvi $3x^2-12=0$.</p>
+            <button class="small-btn" onclick="toggleSpoiler('eq2e3svolg')">Mostra svolgimento</button>
+            <button class="small-btn" onclick="toggleSpoiler('eq2e3sol')">Mostra soluzione</button>
+            <div class="spoiler hidden" id="eq2e3svolg">
+              <h4>Svolgimento</h4>
+              <div class="formula-box">$$3x^2=12 \Rightarrow x^2=4$$</div>
+              <p>Estraggo la radice ricordando il doppio segno:</p>
+              <div class="formula-box">$$x=\pm 2$$</div>
+            </div>
+            <div class="spoiler hidden" id="eq2e3sol"><h4>Soluzione</h4><div class="formula-box">$$S=\{-2,2\}$$</div></div>
+          </div>
+        </details>
+
+        <details class="exercise">
+          <summary><span>Esercizio 4 — Completa con discriminante positivo</span><span class="pill mid">Medio</span></summary>
+          <div class="exercise-body">
+            <p>Risolvi $2x^2-5x-3=0$.</p>
+            <button class="small-btn" onclick="toggleSpoiler('eq2e4svolg')">Mostra svolgimento</button>
+            <button class="small-btn" onclick="toggleSpoiler('eq2e4sol')">Mostra soluzione</button>
+            <div class="spoiler hidden" id="eq2e4svolg">
+              <h4>Svolgimento</h4>
+              <p>Qui $a=2$, $b=-5$, $c=-3$.</p>
+              <div class="formula-box">$$\Delta=b^2-4ac=(-5)^2-4\cdot2\cdot(-3)=25+24=49$$</div>
+              <p>Poiché $\Delta&gt;0$, ci sono due radici reali distinte.</p>
+              <div class="formula-box">$$x_{1,2}=\frac{-(-5)\pm\sqrt{49}}{2\cdot 2}=\frac{5\pm 7}{4}$$</div>
+              <div class="formula-box">$$x_1=3,\qquad x_2=-\frac12$$</div>
+            </div>
+            <div class="spoiler hidden" id="eq2e4sol"><h4>Soluzione</h4><div class="formula-box">$$S=\left\{3,-\frac12\right\}$$</div></div>
+          </div>
+        </details>
+
+        <details class="exercise">
+          <summary><span>Esercizio 5 — Completa con discriminante nullo</span><span class="pill mid">Medio</span></summary>
+          <div class="exercise-body">
+            <p>Risolvi $4x^2-12x+9=0$.</p>
+            <button class="small-btn" onclick="toggleSpoiler('eq2e5svolg')">Mostra svolgimento</button>
+            <button class="small-btn" onclick="toggleSpoiler('eq2e5sol')">Mostra soluzione</button>
+            <div class="spoiler hidden" id="eq2e5svolg">
+              <h4>Svolgimento</h4>
+              <div class="formula-box">$$\Delta=(-12)^2-4\cdot 4\cdot 9=144-144=0$$</div>
+              <p>Quindi la soluzione è doppia:</p>
+              <div class="formula-box">$$x=\frac{-b}{2a}=\frac{12}{8}=\frac32$$</div>
+            </div>
+            <div class="spoiler hidden" id="eq2e5sol"><h4>Soluzione</h4><div class="formula-box">$$x_1=x_2=\frac32$$</div></div>
+          </div>
+        </details>
+
+        <details class="exercise">
+          <summary><span>Esercizio 6 — Somma e prodotto delle radici</span><span class="pill hard">Avanzato</span></summary>
+          <div class="exercise-body">
+            <p>Senza risolvere l’equazione, trova l’altra radice di $2x^2-13x+15=0$ sapendo che una radice è $5$.</p>
+            <button class="small-btn" onclick="toggleSpoiler('eq2e6svolg')">Mostra svolgimento</button>
+            <button class="small-btn" onclick="toggleSpoiler('eq2e6sol')">Mostra soluzione</button>
+            <div class="spoiler hidden" id="eq2e6svolg">
+              <h4>Svolgimento</h4>
+              <p>Uso la somma delle radici:</p>
+              <div class="formula-box">$$x_1+x_2=-\frac ba=-\frac{-13}{2}=\frac{13}{2}$$</div>
+              <p>Se una radice è $5$, l’altra vale:</p>
+              <div class="formula-box">$$x_2=\frac{13}{2}-5=\frac{13}{2}-\frac{10}{2}=\frac32$$</div>
+            </div>
+            <div class="spoiler hidden" id="eq2e6sol"><h4>Soluzione</h4><div class="formula-box">$$x_2=\frac32$$</div></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="tab-panel hidden" id="parabola-teoria">
+      <div class="two-col">
+        <div class="panel">
+          <h2>La parabola</h2>
+          <p class="muted">Dalla funzione $y=ax^2$ alla parabola generale $y=ax^2+bx+c$.</p>
+
+          <div class="theory-card">
+            <h3>1. Equazione generale</h3>
+            <div class="formula-box">$$y=ax^2+bx+c,\qquad a\neq 0$$</div>
+            <p>Il grafico è una parabola. Il coefficiente $a$ controlla <strong>concavità</strong> e <strong>apertura</strong>.</p>
+          </div>
+
+          <div class="theory-card">
+            <h3>2. Concavità e apertura</h3>
+            <div class="callout ok"><strong>Se $a&gt;0$</strong>, la parabola ha concavità verso l’alto.</div>
+            <div class="callout danger"><strong>Se $a&lt;0$</strong>, la parabola ha concavità verso il basso.</div>
+            <p>Più grande è $|a|$, più la parabola è “stretta”.</p>
+          </div>
+
+          <div class="theory-card">
+            <h3>3. Asse di simmetria e vertice</h3>
+            <div class="formula-box">$$x=-\frac{b}{2a}$$</div>
+            <p>Questa è l’equazione dell’asse di simmetria e anche l’ascissa del vertice.</p>
+            <div class="formula-box">$$V\left(-\frac{b}{2a},\,-\frac{\Delta}{4a}\right)$$</div>
+            <p>L’ordinata del vertice si può trovare anche sostituendo $x_V$ nella funzione.</p>
+          </div>
+
+          <div class="theory-card">
+            <h3>4. Intersezioni con gli assi</h3>
+            <p>Con l’asse $y$: basta porre $x=0$, quindi il punto è sempre $(0,c)$.</p>
+            <p>Con l’asse $x$: bisogna risolvere</p>
+            <div class="formula-box">$$ax^2+bx+c=0$$</div>
+            <p>cioè la stessa equazione di secondo grado associata alla parabola.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Legame tra parabola ed equazioni di 2° grado</h2>
+          <div class="theory-card">
+            <h3>Gli zeri della funzione</h3>
+            <p>Gli zeri della funzione sono le ascisse dei punti in cui la parabola taglia l’asse $x$.</p>
+            <div class="formula-box">$$y=0 \iff ax^2+bx+c=0$$</div>
+            <p>Dunque:</p>
+            <ul>
+              <li>se $\Delta&gt;0$, la parabola interseca l’asse $x$ in due punti;</li>
+              <li>se $\Delta=0$, tocca l’asse $x$ nel vertice;</li>
+              <li>se $\Delta&lt;0$, non interseca l’asse $x$.</li>
+            </ul>
+          </div>
+
+          <div class="theory-card">
+            <h3>Mini-schema operativo per tracciare il grafico</h3>
+            <div class="steps">
+              <div class="step"><div>Osserva il segno di $a$ per capire la concavità.</div></div>
+              <div class="step"><div>Calcola l’asse di simmetria $x=-\frac{b}{2a}$.</div></div>
+              <div class="step"><div>Trova il vertice $V$.</div></div>
+              <div class="step"><div>Trova l’intersezione con l’asse $y$: il punto $(0,c)$.</div></div>
+              <div class="step"><div>Trova gli eventuali zeri risolvendo l’equazione di secondo grado associata.</div></div>
+            </div>
+          </div>
+
+          <div class="theory-card center">
+            <canvas id="parabolaCanvas" class="graph" width="420" height="280"></canvas>
+          </div>
+          <p class="muted">Esempio grafico dinamico: parabola $y=x^2-4x+3$.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel hidden" id="parabola-es">
+      <div class="panel">
+        <h2>Esercizi sulla parabola</h2>
+        <p class="muted">Dalla lettura dei coefficienti al grafico e alle intersezioni con gli assi.</p>
+
+        <details class="exercise" open>
+          <summary><span>Esercizio 1 — Concavità</span><span class="pill easy">Facile</span></summary>
+          <div class="exercise-body">
+            <p>La parabola $y=-2x^2+4x-1$ ha concavità verso l’alto o verso il basso?</p>
+            <button class="small-btn" onclick="toggleSpoiler('pare1svolg')">Mostra svolgimento</button>
+            <button class="small-btn" onclick="toggleSpoiler('pare1sol')">Mostra soluzione</button>
+            <div class="spoiler hidden" id="pare1svolg"><h4>Svolgimento</h4><p>Guardo il segno di $a$. Qui $a=-2&lt;0$, quindi la concavità è verso il basso.</p></div>
+            <div class="spoiler hidden" id="pare1sol"><h4>Soluzione</h4><p>Concavità verso il basso.</p></div>
+          </div>
+        </details>
+
+        <details class="exercise">
+          <summary><span>Esercizio 2 — Vertice e asse</span><span class="pill mid">Medio</span></summary>
+          <div class="exercise-body">
+            <p>Trova asse di simmetria e vertice della parabola $y=x^2-6x+5$.</p>
+            <button class="small-btn" onclick="toggleSpoiler('pare2svolg')">Mostra svolgimento</button>
+            <button class="small-btn" onclick="toggleSpoiler('pare2sol')">Mostra soluzione</button>
+            <div class="spoiler hidden" id="pare2svolg">
+              <h4>Svolgimento</h4>
+              <p>Qui $a=1$, $b=-6$, $c=5$.</p>
+              <div class="formula-box">$$x_V=-\frac{b}{2a}=-\frac{-6}{2}=3$$</div>
+              <p>Ora calcolo l’ordinata del vertice sostituendo $x=3$:</p>
+              <div class="formula-box">$$y_V=3^2-6\cdot3+5=9-18+5=-4$$</div>
+            </div>
+            <div class="spoiler hidden" id="pare2sol"><h4>Soluzione</h4><div class="formula-box">Asse: $$x=3$$ Vertice: $$V(3,-4)$$</div></div>
+          </div>
+        </details>
+
+        <details class="exercise">
+          <summary><span>Esercizio 3 — Intersezioni con gli assi</span><span class="pill mid">Medio</span></summary>
+          <div class="exercise-body">
+            <p>Trova le intersezioni della parabola $y=x^2+2x-3$ con gli assi cartesiani.</p>
+            <button class="small-btn" onclick="toggleSpoiler('pare3svolg')">Mostra svolgimento</button>
+            <button class="small-btn" onclick="toggleSpoiler('pare3sol')">Mostra soluzione</button>
+            <div class="spoiler hidden" id="pare3svolg">
+              <h4>Svolgimento</h4>
+              <p>Con l’asse $y$: pongo $x=0$.</p>
+              <div class="formula-box">$$y=-3 \Rightarrow (0,-3)$$</div>
+              <p>Con l’asse $x$: pongo $y=0$.</p>
+              <div class="formula-box">$$x^2+2x-3=0$$</div>
+              <div class="formula-box">$$\Delta=2^2-4\cdot1\cdot(-3)=16$$</div>
+              <div class="formula-box">$$x=\frac{-2\pm4}{2}$$</div>
+              <div class="formula-box">$$x_1=1,\qquad x_2=-3$$</div>
+            </div>
+            <div class="spoiler hidden" id="pare3sol"><h4>Soluzione</h4><p>Intersezioni: con l’asse $x$ i punti $(1,0)$ e $(-3,0)$; con l’asse $y$ il punto $(0,-3)$.</p></div>
+          </div>
+        </details>
+
+        <details class="exercise">
+          <summary><span>Esercizio 4 — Ricavare l’equazione dalla forma fattorizzata</span><span class="pill hard">Avanzato</span></summary>
+          <div class="exercise-body">
+            <p>La parabola ha zeri $x=-2$ e $x=3$ e coefficiente $a=2$. Trova l’equazione.</p>
+            <button class="small-btn" onclick="toggleSpoiler('pare4svolg')">Mostra svolgimento</button>
+            <button class="small-btn" onclick="toggleSpoiler('pare4sol')">Mostra soluzione</button>
+            <div class="spoiler hidden" id="pare4svolg">
+              <h4>Svolgimento</h4>
+              <p>Se gli zeri sono $x_1$ e $x_2$, allora</p>
+              <div class="formula-box">$$y=a(x-x_1)(x-x_2)$$</div>
+              <p>Qui:</p>
+              <div class="formula-box">$$y=2(x+2)(x-3)$$</div>
+              <p>Sviluppo:</p>
+              <div class="formula-box">$$y=2(x^2-x-6)=2x^2-2x-12$$</div>
+            </div>
+            <div class="spoiler hidden" id="pare4sol"><h4>Soluzione</h4><div class="formula-box">$$y=2x^2-2x-12$$</div></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="tab-panel hidden" id="sup-teoria">
+      <div class="two-col">
+        <div class="panel">
+          <h2>Equazioni di grado superiore al secondo</h2>
+          <p class="muted">Capitolo 12: scomposizione, Ruffini, trinomie, biquadratiche e reciproche.</p>
+
+          <div class="theory-card">
+            <h3>1. Idea di fondo</h3>
+            <p>Non esiste un procedimento elementare unico per tutte le equazioni di grado superiore al secondo. Si cerca quindi di <strong>abbassare il grado</strong>.</p>
+            <div class="formula-box">$$P(x)=0 \quad \Rightarrow \quad \text{cerco una scomposizione di } P(x)$$</div>
+          </div>
+
+          <div class="theory-card">
+            <h3>2. Scomposizione in fattori</h3>
+            <p>Se il polinomio si fattorizza, si applica la legge di annullamento del prodotto.</p>
+            <div class="formula-box">$$x(2x^2-3x+1)=0 \Rightarrow x=0 \;\text{oppure}\; 2x^2-3x+1=0$$</div>
+          </div>
+
+          <div class="theory-card">
+            <h3>3. Equazioni trinomie</h3>
+            <p>Hanno la forma</p>
+            <div class="formula-box">$$ax^{2n}+bx^n+c=0$$</div>
+            <p>Si pone $z=x^n$ e si risolve l’equazione di secondo grado in $z$:</p>
+            <div class="formula-box">$$az^2+bz+c=0$$</div>
+          </div>
+
+          <div class="theory-card">
+            <h3>4. Equazioni biquadratiche</h3>
+            <p>Sono un caso particolare di trinomie, con forma</p>
+            <div class="formula-box">$$ax^4+bx^2+c=0$$</div>
+            <p>Si pone $z=x^2$ e si risolve in $z$.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="theory-card">
+            <h3>5. Equazioni reciproche</h3>
+            <p>I coefficienti dei termini equidistanti dagli estremi sono uguali oppure opposti.</p>
+            <p>Nel terzo grado spesso si nota subito una radice speciale:</p>
+            <div class="formula-box">
+              $$ax^3+bx^2+bx+a=0 \Rightarrow x=-1 \text{ è radice}$$
+              $$ax^3+bx^2-bx-a=0 \Rightarrow x=1 \text{ è radice}$$
+            </div>
+            <p>Dopo aver trovato una radice, si usa Ruffini per abbassare il grado.</p>
+          </div>
+
+          <div class="theory-card">
+            <h3>6. Schema operativo</h3>
+            <div class="steps">
+              <div class="step"><div>Controlla se c’è un fattore comune.</div></div>
+              <div class="step"><div>Prova scomposizioni note: differenza di quadrati, raccoglimento, prodotti notevoli.</div></div>
+              <div class="step"><div>Se vedi esponenti del tipo $2n$ e $n$, usa la sostituzione $z=x^n$.</div></div>
+              <div class="step"><div>Se l’equazione è reciproca, cerca la radice $1$ oppure $-1$.</div></div>
+              <div class="step"><div>Riduci sempre il problema a equazioni di grado più basso.</div></div>
+            </div>
+          </div>
+
+          <div class="callout warn"><strong>Errore tipico</strong>: risolvere l’ausiliaria in $z$ e dimenticare di tornare all’incognita $x$.</div>
+          <div class="callout danger"><strong>Altro errore tipico</strong>: accettare soluzioni impossibili, per esempio da $x^2=-1$ in $\mathbb R$.</div>
+
+          <div class="mini-quiz">
+            <h3>Autoverifica lampo</h3>
+            <p>$x^4-5x^2+4=0$ è:</p>
+            <div class="quiz-options">
+              <button onclick="quiz(this,false,'No: compaiono solo $x^4$ e $x^2$, non il termine in $x^3$.')">un’equazione reciproca di terzo grado</button>
+              <button onclick="quiz(this,true,'Esatto: ha la forma $ax^4+bx^2+c=0$.')">un’equazione biquadratica</button>
+              <button onclick="quiz(this,false,'No: la forma non è quella di un’equazione pura di secondo grado.')">un’equazione pura</button>
+            </div>
+            <div class="quiz-result"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel hidden" id="sup-es">
+      <div class="panel">
+        <h2>Esercizi sulle equazioni di grado superiore al secondo</h2>
+        <p class="muted">Progressione: scomposizione, biquadratiche, trinomie e reciproche.</p>
+
+        <details class="exercise" open>
+          <summary><span>Esercizio 1 — Fattore comune</span><span class="pill easy">Facile</span></summary>
+          <div class="exercise-body">
+            <p>Risolvi $x^4-4x^2=0$.</p>
+            <button class="small-btn" onclick="toggleSpoiler('supe1svolg')">Mostra svolgimento</button>
+            <button class="small-btn" onclick="toggleSpoiler('supe1sol')">Mostra soluzione</button>
+            <div class="spoiler hidden" id="supe1svolg">
+              <h4>Svolgimento</h4>
+              <p>Raccolgo $x^2$:</p>
+              <div class="formula-box">$$x^4-4x^2=x^2(x^2-4)=0$$</div>
+              <p>Ora applico la legge di annullamento del prodotto:</p>
+              <div class="formula-box">$$x^2=0 \Rightarrow x=0$$</div>
+              <div class="formula-box">$$x^2-4=0 \Rightarrow x=\pm 2$$</div>
+            </div>
+            <div class="spoiler hidden" id="supe1sol"><h4>Soluzione</h4><div class="formula-box">$$S=\{-2,0,2\}$$</div></div>
+          </div>
+        </details>
+
+        <details class="exercise">
+          <summary><span>Esercizio 2 — Biquadratica</span><span class="pill mid">Medio</span></summary>
+          <div class="exercise-body">
+            <p>Risolvi $x^4-5x^2+4=0$.</p>
+            <button class="small-btn" onclick="toggleSpoiler('supe2svolg')">Mostra svolgimento</button>
+            <button class="small-btn" onclick="toggleSpoiler('supe2sol')">Mostra soluzione</button>
+            <div class="spoiler hidden" id="supe2svolg">
+              <h4>Svolgimento</h4>
+              <p>Pongo $z=x^2$. Ottengo:</p>
+              <div class="formula-box">$$z^2-5z+4=0$$</div>
+              <p>Fattorizzo:</p>
+              <div class="formula-box">$$ (z-1)(z-4)=0 $$</div>
+              <p>Dunque $z=1$ oppure $z=4$.</p>
+              <p>Torno a $x$:</p>
+              <div class="formula-box">$$x^2=1 \Rightarrow x=\pm1$$</div>
+              <div class="formula-box">$$x^2=4 \Rightarrow x=\pm2$$</div>
+            </div>
+            <div class="spoiler hidden" id="supe2sol"><h4>Soluzione</h4><div class="formula-box">$$S=\{-2,-1,1,2\}$$</div></div>
+          </div>
+        </details>
+
+        <details class="exercise">
+          <summary><span>Esercizio 3 — Trinomia</span><span class="pill mid">Medio</span></summary>
+          <div class="exercise-body">
+            <p>Risolvi $x^6-9x^3+8=0$.</p>
+            <button class="small-btn" onclick="toggleSpoiler('supe3svolg')">Mostra svolgimento</button>
+            <button class="small-btn" onclick="toggleSpoiler('supe3sol')">Mostra soluzione</button>
+            <div class="spoiler hidden" id="supe3svolg">
+              <h4>Svolgimento</h4>
+              <p>Pongo $z=x^3$:</p>
+              <div class="formula-box">$$z^2-9z+8=0$$</div>
+              <div class="formula-box">$$ (z-1)(z-8)=0 $$</div>
+              <p>Quindi $z=1$ oppure $z=8$.</p>
+              <p>Torno a $x$:</p>
+              <div class="formula-box">$$x^3=1 \Rightarrow x=1$$</div>
+              <div class="formula-box">$$x^3=8 \Rightarrow x=2$$</div>
+            </div>
+            <div class="spoiler hidden" id="supe3sol"><h4>Soluzione</h4><div class="formula-box">$$S=\{1,2\}$$</div></div>
+          </div>
+        </details>
+
+        <details class="exercise">
+          <summary><span>Esercizio 4 — Reciproca di terzo grado</span><span class="pill hard">Avanzato</span></summary>
+          <div class="exercise-body">
+            <p>Risolvi $2x^3-3x^2-3x+2=0$.</p>
+            <button class="small-btn" onclick="toggleSpoiler('supe4svolg')">Mostra svolgimento</button>
+            <button class="small-btn" onclick="toggleSpoiler('supe4sol')">Mostra soluzione</button>
+            <div class="spoiler hidden" id="supe4svolg">
+              <h4>Svolgimento</h4>
+              <p>L’equazione è reciproca del tipo $ax^3+bx^2+bx+a=0$, quindi $x=-1$ è una radice.</p>
+              <p>Divido per $(x+1)$ con Ruffini e ottengo il quoziente:</p>
+              <div class="formula-box">$$2x^2-5x+2$$</div>
+              <p>Quindi:</p>
+              <div class="formula-box">$$2x^3-3x^2-3x+2=(x+1)(2x^2-5x+2)$$</div>
+              <p>Risolvo il secondo fattore:</p>
+              <div class="formula-box">$$2x^2-5x+2=0$$</div>
+              <div class="formula-box">$$\Delta=25-16=9$$</div>
+              <div class="formula-box">$$x=\frac{5\pm3}{4}\Rightarrow x=2\;\text{oppure}\;x=\frac12$$</div>
+            </div>
+            <div class="spoiler hidden" id="supe4sol"><h4>Soluzione</h4><div class="formula-box">$$S=\left\{-1,\frac12,2\right\}$$</div></div>
+          </div>
+        </details>
+      </div>
+      <p class="footer-note">Suggerimento didattico: per una lezione in classe conviene usare le schede teoriche come “mappa del metodo” e poi passare agli esercizi facendo aprire lo svolgimento solo dopo il tentativo degli studenti.</p>
+    </section>
+  </main>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.tab-panel');
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabs.forEach(b => b.classList.remove('active'));
+        panels.forEach(p => p.classList.add('hidden'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+        if (btn.dataset.tab === 'parabola-teoria') drawParabola();
+        if (window.MathJax) MathJax.typesetPromise();
+      });
+    });
+
+    function toggleSpoiler(id){
+      const el = document.getElementById(id);
+      el.classList.toggle('hidden');
+      if (window.MathJax) MathJax.typesetPromise([el]);
+    }
+
+    function quiz(button, ok, msg){
+      const box = button.closest('.mini-quiz');
+      const result = box.querySelector('.quiz-result');
+      result.textContent = (ok ? '✔ ' : '✘ ') + msg.replace(/\$\\Delta/g,'Δ');
+      result.style.color = ok ? '#1d8f5f' : '#a03131';
+      if (window.MathJax) MathJax.typesetPromise([box]);
+    }
+
+    function drawParabola(){
+      const c = document.getElementById('parabolaCanvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const w = c.width, h = c.height;
+      ctx.clearRect(0,0,w,h);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0,0,w,h);
+      const xmin=-1, xmax=5, ymin=-2, ymax=8;
+      const X = x => (x-xmin)/(xmax-xmin)*w;
+      const Y = y => h-(y-ymin)/(ymax-ymin)*h;
+      ctx.strokeStyle = '#d9e2f3';
+      ctx.lineWidth = 1;
+      for(let x=Math.ceil(xmin); x<=xmax; x++){
+        ctx.beginPath(); ctx.moveTo(X(x),0); ctx.lineTo(X(x),h); ctx.stroke();
+      }
+      for(let y=Math.ceil(ymin); y<=ymax; y++){
+        ctx.beginPath(); ctx.moveTo(0,Y(y)); ctx.lineTo(w,Y(y)); ctx.stroke();
+      }
+      ctx.strokeStyle = '#7a89b3';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(X(0),0); ctx.lineTo(X(0),h); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0,Y(0)); ctx.lineTo(w,Y(0)); ctx.stroke();
+      ctx.strokeStyle = '#5568d9';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      let first=true;
+      for(let px=0; px<=w; px++){
+        const x = xmin + (px/w)*(xmax-xmin);
+        const y = x*x - 4*x + 3;
+        const py = Y(y);
+        if(first){ctx.moveTo(px,py); first=false;} else ctx.lineTo(px,py);
+      }
+      ctx.stroke();
+      const pts = [{x:1,y:0,label:'A(1,0)'},{x:3,y:0,label:'B(3,0)'},{x:2,y:-1,label:'V(2,-1)'},{x:0,y:3,label:'C(0,3)'}];
+      ctx.fillStyle = '#22304a';
+      ctx.font = '12px Inter, sans-serif';
+      pts.forEach(p=>{
+        ctx.beginPath(); ctx.arc(X(p.x),Y(p.y),4,0,Math.PI*2); ctx.fill();
+        ctx.fillText(p.label, X(p.x)+8, Y(p.y)-8);
+      });
+    }
+    drawParabola();
+  </script>
+</body>
+</html>
